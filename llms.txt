@@ -1,0 +1,18 @@
+# EPAReady.AI
+
+> EPAReady.AI (EPA Ready Ltd, company no. 17612096, UKPRN 10103150) prepares UK apprentices for their End-Point Assessment, now also called apprenticeship assessment. Services are online and 1-to-1: consultations, revision, tailored prep guides, project reviews and live mock assessments matched to each learner's assessment methods, led by an experienced EPA assessor. It also supports training providers and bootcamps with readiness reviews, cohort mocks, second marking and tutor CPD. EPAReady.AI is not an end-point assessment organisation and does not carry out or influence real assessments.
+
+## Standards
+- [AI and Automation L4 assessment preparation](https://epaready.ai/ai-and-automation-epa-preparation/)
+- [Data Analyst Level 4 EPA preparation](https://epaready.ai/data-analyst-epa-preparation/)
+- [Data Engineer Level 5 EPA preparation](https://epaready.ai/data-engineer-epa-preparation/)
+- [Digital Support Technician L3 EPA preparation](https://epaready.ai/digital-support-technician-epa-preparation/)
+
+## Guides and services
+- [What is end-point assessment?](https://epaready.ai/what-is-end-point-assessment/)
+- [Support for training providers and bootcamps](https://epaready.ai/training-providers/)
+- [Home, services, packages and FAQs](https://epaready.ai/)
+
+## Contact
+- Email: info@epaready.ai
+- Free 20-minute call: https://epaready.ai/#contact?type=call
