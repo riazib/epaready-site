@@ -1,7 +1,7 @@
 /* Google Analytics 4, loaded only after the visitor accepts analytics cookies (UK GDPR / PECR).
    Set GA_ID to the "G-XXXXXXX" measurement ID to switch analytics on. Empty = off, no banner. */
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-DT20QPWKHL';
   var KEY = 'epa_cookie_choice';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }

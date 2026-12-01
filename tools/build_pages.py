@@ -116,7 +116,7 @@ def page(slug, title, desc, h1, eyebrow, lead, sections, faqs, related, service=
 {rel}
 </main>
 {FOOTER}
-<script src="/assets/consent.js" defer></script>
+<script src="/assets/consent.js?v=2" defer></script>
 </body>
 </html>
 """
