@@ -228,7 +228,7 @@
 <p class="lead">Riaz has worked for large apprenticeship training providers, supporting the delivery of AI, data and digital apprenticeships, and has assessed for multiple end-point assessment organisations. He set up EPAReady.AI so more apprentices walk into their assessment knowing exactly what to expect.</p>
 <div class="two" style="gap:14px 28px">
 <ul class="ticks"><li><span><b>Qualified</b> assessor and trainer</span></li><li><span>Assessed for <b>multiple EPAOs</b></span></li><li><span><b>350+</b> apprentices coached and mentored</span></li></ul>
-<ul class="ticks"><li><span><b>15+ years</b> in digital and AI</span></li><li><span>Coached and assessed Data Technician L3, Data Analyst L4, Data Engineer L5, AI and Automation L4 and Digital Support Technician (AI) L3 apprentices</span></li><li><span>Brings AI tools into revision so practice fits around work</span></li></ul>
+<ul class="ticks"><li><span><b>15+ years</b> in digital and AI</span></li><li><span>Coached and assessed AI, data and digital apprentices from Level 3 to Level 5</span></li><li><span>Brings AI tools into revision so practice fits around work</span></li></ul>
 </div>
 </div>
 </div>
@@ -583,13 +583,13 @@ const STAGES=[
  {t:'Mock Assessment Method 1',d:'Your first assessment method, such as a project presentation and Q&A · usually 40–50 min, depending on your programme',type:'mock',m:'m1',dur:60,show:'usually 40–50 minutes, depending on your programme',lbl:'Mock Assessment Method 1'},
  {t:'Mock Assessment Method 2',d:'Your second method, such as a professional discussion · usually 60–80 min, depending on your programme',type:'mock',m:'m2',dur:90,show:'usually 60–80 minutes, depending on your programme',lbl:'Mock Assessment Method 2'}
 ];
-const STDS=['AI and Automation L4','Digital Support Technician (AI) L3','Data Technician L3','Data Analyst L4','Data Engineer L5'];
+const STDS=['AI and Automation L4','Digital Support Technician (AI) L3','Data Analyst L4','Data Engineer L5'];
 const MATS=['Your tailored prep guide (PDF, 3 pages)','Mock questions for your standard','KSB revision checklist'];
-const T='riaz@demo.epaready.ai';
+const T='tutor@demo.epaready.ai';
 const f=(n,k,by)=>({n,k,by});
 const SEED=()=>{const md=new Date();md.setDate(md.getDate()+((10-md.getDay())%7||7)+7);md.setHours(14,0,0,0);const mockIso=md.toISOString(),mockLbl=md.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · 14:00';return {
  users:{
-  'riaz@demo.epaready.ai':{pw:'tutor',role:'tutor',name:'Riaz Ibrahim'},
+  'tutor@demo.epaready.ai':{pw:'tutor',role:'tutor',name:'Your Tutor'},
   'amira@demo.epaready.ai':{pw:'learner',role:'learner',id:'amira'},
   'josh@demo.epaready.ai':{pw:'learner',role:'learner',id:'josh'},
   'priya@demo.epaready.ai':{pw:'learner',role:'learner',id:'priya'}
@@ -862,7 +862,7 @@ function daySlots(dateStr,dur){
  return out;
 }
 function openDays(dur){const out=[];const d=new Date();d.setHours(0,0,0,0);for(let k=0;k<42&&out.length<10;k++){const x=new Date(d);x.setDate(d.getDate()+k);if(db.cal.days.includes(x.getDay())&&daySlots(ymd(x),dur).length)out.push(x)}return out}
-window.__eparCal={days:d=>openDays(d),slots:(x,d)=>daySlots(x,d),fmtDay,fmtTime,ymd,tutor:()=>{const t=Object.keys(db.users).find(e=>db.users[e].role==='tutor');return t?db.users[t].name:'Riaz Ibrahim'}};
+window.__eparCal={days:d=>openDays(d),slots:(x,d)=>daySlots(x,d),fmtDay,fmtTime,ymd,tutor:()=>{const t=Object.keys(db.users).find(e=>db.users[e].role==='tutor');return t?db.users[t].name:'Your Tutor'}};
 function slotPicker(S,i){
  const dk='d'+i,sk='s'+i,days=openDays(S.dur);
  if(ui.pick[dk]&&!days.some(d=>ymd(d)===ui.pick[dk]))ui.pick[dk]=null;
