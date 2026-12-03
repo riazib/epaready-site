@@ -10,6 +10,9 @@
 
 ## Guides and services
 - [What is end-point assessment?](https://epaready.ai/what-is-end-point-assessment/)
+- [What are KSBs?](https://epaready.ai/what-are-ksbs/)
+- [How to pass your Data Analyst Level 4 EPA](https://epaready.ai/how-to-pass-data-analyst-level-4-epa/)
+- [EPA grading explained](https://epaready.ai/epa-grading-explained/)
 - [Support for training providers and bootcamps](https://epaready.ai/training-providers/)
 - [Home, services, packages and FAQs](https://epaready.ai/)
 

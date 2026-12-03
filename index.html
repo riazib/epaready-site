@@ -244,6 +244,7 @@
 <div class="lcard"><span class="lart" aria-hidden="true"><svg viewBox="0 0 300 96"><rect x="96" y="22" width="108" height="62" rx="8" fill="#fff" stroke="#3A1250" stroke-width="2"/><path d="M98 26l52 34 52-34" fill="none" stroke="#3A1250" stroke-width="2" stroke-linejoin="round"/><circle cx="204" cy="24" r="13" fill="#FFC93C" stroke="#2A0C3A" stroke-width="1.5"/><path d="M198 24l4 4 8-8" fill="none" stroke="#2A0C3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#4E1C69" fill-opacity=".5"/><path d="M244 66l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#FFC93C"/></svg></span><span class="svc-t">Newsletter</span><h3>EPA tips, once a month</h3>
 <form id="news" novalidate style="gap:8px"><label for="n-email" class="sr">Email address</label><input id="n-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn lem sm" type="submit" style="justify-self:start">Subscribe</button><p class="ok-msg" id="newsOk" role="status"></p></form></div>
 </div>
+<div class="head" style="margin-top:32px"><p class="eyebrow">Free guides</p><h3>Plain-English guides to your assessment</h3></div><div class="lp-grid"><a class="lp-card lp-link" href="/what-is-end-point-assessment/"><h3>What is end-point assessment?</h3><p>EPA, gateway and the new apprenticeship assessments.</p></a><a class="lp-card lp-link" href="/what-are-ksbs/"><h3>What are KSBs?</h3><p>Knowledge, skills and behaviours, and how to evidence them.</p></a><a class="lp-card lp-link" href="/how-to-pass-data-analyst-level-4-epa/"><h3>How to pass your Data Analyst L4 EPA</h3><p>The project, presentation and professional discussion, step by step.</p></a><a class="lp-card lp-link" href="/epa-grading-explained/"><h3>EPA grading explained</h3><p>How pass, merit and distinction are worked out.</p></a></div>
 </div>
 </section>
 
@@ -356,7 +357,7 @@
 <p><a href="mailto:info@epaready.ai">info@epaready.ai</a><br><a href="https://www.linkedin.com/company/epareadyai" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>linkedin.com/company/epareadyai</a><br>Online, 1-to-1 · UK-wide</p>
 </div>
 <div class="fcol"><h3>Services</h3><a href="/ai-and-automation-epa-preparation/">AI and Automation L4</a><a href="/data-analyst-epa-preparation/">Data Analyst L4</a><a href="/data-engineer-epa-preparation/">Data Engineer L5</a><a href="/digital-support-technician-epa-preparation/">Digital Support Technician L3</a><a href="#services">Sessions</a><a href="#services">Packages</a><a href="#employers">Employers</a><a href="#providers">Training providers &amp; bootcamps</a><a href="#how">How it works</a></div>
-<div class="fcol"><h3>Resources</h3><a href="/what-is-end-point-assessment/">What is end-point assessment?</a><a href="/training-providers/">For training providers</a><a href="#learn">Guides</a><a href="#faq">FAQs</a><a href="#login">Portal log in</a></div>
+<div class="fcol"><h3>Resources</h3><a href="/what-is-end-point-assessment/">What is end-point assessment?</a><a href="/what-are-ksbs/">What are KSBs?</a><a href="/how-to-pass-data-analyst-level-4-epa/">Data Analyst L4 EPA guide</a><a href="/epa-grading-explained/">EPA grading explained</a><a href="/training-providers/">For training providers</a><a href="#learn">Guides</a><a href="#faq">FAQs</a><a href="#login">Portal log in</a></div>
 <div class="fcol"><h3>Company</h3><a href="#about">Meet Riaz</a><a href="#legal-company">Company information</a><a href="https://www.linkedin.com/company/epareadyai" target="_blank" rel="noopener">EPAReady.AI on LinkedIn</a><a href="#contact?type=call" data-navpage="call">Contact us</a></div>
 </div>
 <div class="wrap trust" aria-label="Registrations"><span class="tb"><b>UKRLP registered</b> UK Provider Reference Number 10103150</span><span class="tb"><b>Registered in England and Wales</b> EPA Ready Ltd · Company no. 17612096</span><span class="tb"><b>ICO registered</b> Data protection reg. ZC317534</span></div>
@@ -497,7 +498,7 @@ news.addEventListener('submit',async e=>{e.preventDefault();const v=document.get
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ok.textContent='Please enter a valid email address.';return}
  const btn=news.querySelector('button');btn.disabled=true;ok.textContent='Signing you up…';
  try{if(location.protocol==='file:')throw 0;const r=await fetch('contact.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'newsletter',email:v})});const j=await r.json();
-  ok.textContent=r.ok?'Thanks, you’re signed up. Look out for our next email.':(j.message||'Something went wrong. Please try again.');if(r.ok)news.reset()}
+  ok.textContent=r.ok?'Thanks, you’re signed up. Look out for our next email.':(j.message||'Something went wrong. Please try again.');if(r.ok){news.reset();window.epaTrack&&epaTrack('sign_up',{method:'newsletter'})}}
  catch(_){ok.textContent='We couldn’t sign you up just now. Email info@epaready.ai and we’ll add you.'}
  finally{btn.disabled=false}});
 /* ===== contact / booking page ===== */
@@ -567,7 +568,7 @@ ctForm.addEventListener('submit',async e=>{
  g('ctDoneHead').textContent=sent?'We’ve received your request.':'Your request is ready.';
  g('ctFallback').hidden=sent;g('ctMail').hidden=sent;
  ctForm.hidden=true;g('ctDone').hidden=false;g('ctDone').focus();window.scrollTo(0,0);
- if(sent)ctForm.reset();
+ if(sent){window.epaTrack&&epaTrack('generate_lead',{form_type:ctType,apprenticeship_standard:v('ct-std')||'not set',interest:g('ct-int').value||g('ct-svc').value||''});ctForm.reset()}
 });
 }
 </script>
@@ -1178,6 +1179,6 @@ Object.values(db.learners).forEach(L=>{if(!L.svc)L.svc={it:{}};recompute(L)});
 route();
 }
 </script>
-<script src="/assets/consent.js?v=2" defer></script>
+<script src="/assets/consent.js?v=3" defer></script>
 </body>
 </html>
