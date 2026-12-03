@@ -22,7 +22,13 @@ EXTRA_CSS = ""  # landing styles live in site.css (.lp-*)
 def esc(t):
     return html.escape(t, quote=True)
 
-def page(slug, title, desc, h1, eyebrow, lead, sections, faqs, related, service=None):
+MOCK_CTA = ('<a class="btn lem" href="/#contact?type=call&amp;interest=mock-ready">Book a mock EPA</a>'
+            '<a class="btn out" href="/#contact?type=call">Request a free 20-minute call</a>')
+GUIDE_CTA = MOCK_CTA
+PROVIDER_CTA = ('<a class="btn lem" href="/#contact?type=provider">Talk about provider services</a>'
+                '<a class="btn out" href="/#contact?type=brochure&amp;interest=provider">Provider brochure</a>')
+
+def page(slug, title, desc, h1, eyebrow, lead, sections, faqs, related, service=None, hero_ctas=MOCK_CTA):
     url = f"{SITE}/{slug}/"
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -107,7 +113,7 @@ def page(slug, title, desc, h1, eyebrow, lead, sections, faqs, related, service=
 <p class="eyebrow">{eyebrow}</p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<div class="ctas"><a class="btn lem" href="/#contact?type=call">Request a free 20-minute call</a><a class="btn out" href="/#services">See all services</a></div>
+<div class="ctas">{hero_ctas}</div>
 <ul class="creds" aria-label="Credentials"><li>Qualified assessor</li><li>Assessed for multiple EPAOs</li><li>Online, 1-to-1, UK-wide</li></ul>
 </section>
 {''.join(body)}
@@ -116,7 +122,7 @@ def page(slug, title, desc, h1, eyebrow, lead, sections, faqs, related, service=
 {rel}
 </main>
 {FOOTER}
-<script src="/assets/consent.js?v=2" defer></script>
+<script src="/assets/consent.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -147,8 +153,17 @@ STD_LINKS = [
     ("/what-is-end-point-assessment/", "What is end-point assessment?", "A plain-English guide to EPA, gateway and the new apprenticeship assessments."),
     ("/training-providers/", "For training providers", "Readiness reviews, cohort mocks, marking support and tutor CPD."),
 ]
-def related(exclude):
-    return [r for r in STD_LINKS if r[0] != exclude][:3]
+GUIDE_LINKS = [
+    ("/what-are-ksbs/", "What are KSBs?", "Knowledge, skills and behaviours explained, and how to evidence them."),
+    ("/how-to-pass-data-analyst-level-4-epa/", "How to pass your Data Analyst L4 EPA", "The project, presentation and professional discussion, step by step."),
+    ("/epa-grading-explained/", "EPA grading explained", "How pass, merit and distinction are worked out, and what re-sits mean."),
+]
+ALL_LINKS = STD_LINKS + GUIDE_LINKS
+def related(exclude, first=()):
+    picked = [r for r in ALL_LINKS if r[0] in first and r[0] != exclude]
+    picked.sort(key=lambda r: list(first).index(r[0]))
+    rest = [r for r in STD_LINKS if r[0] != exclude and r not in picked]
+    return (picked + rest)[:3]
 
 INDEP = ("We are not an end-point assessment organisation and never prepare a learner for an assessment we have "
          "written or may assess. Tell us your assessment organisation on your free call.")
@@ -177,7 +192,7 @@ pages.append(page(slug,
      ("Can you mock the methods my assessment organisation uses?", "Yes. Tell us your methods and timings and every mock is set up to match them, minute for minute."),
      ("When should I get my project reviewed?", "Before you submit it, with enough time to act on the feedback. Book a free call and we will plan around your dates."),
      ("Can my employer or training provider pay?", "Yes. Employers and training providers often book for their apprentices, and we invoice them directly.")],
-    related("/" + slug + "/"), service="AI and Automation L4 apprenticeship assessment preparation"))
+    related("/" + slug + "/", ["/what-are-ksbs/", "/epa-grading-explained/"]), service="AI and Automation L4 apprenticeship assessment preparation"))
 
 # ---------------- Data Analyst L4
 slug = "data-analyst-epa-preparation"
@@ -205,7 +220,7 @@ pages.append(page(slug,
      ("What should I bring to a mock?", "Upload your portfolio, project and any slides in your portal before the session so your assessor can review them in advance."),
      ("When should I start preparing?", "Ideally a few months before your gateway, so there is time for a study plan, revision and both mocks. If your gateway is sooner, we build a shorter plan."),
      ("Can you guarantee a pass?", "No one can, because your EPA is graded by an independent assessor. We make sure you know what is expected, practise both methods and walk in prepared.")],
-    related("/" + slug + "/"), service="Data Analyst Level 4 end-point assessment preparation"))
+    related("/" + slug + "/", ["/how-to-pass-data-analyst-level-4-epa/", "/what-are-ksbs/"]), service="Data Analyst Level 4 end-point assessment preparation"))
 
 # ---------------- Data Engineer L5
 slug = "data-engineer-epa-preparation"
@@ -227,7 +242,7 @@ pages.append(page(slug,
     [("How long is the Data Engineer L5 EPA?", "On version 1.0 of the plan, the project presentation with questions is 50 minutes and the professional discussion is 80 minutes. The assessor can add up to 10%."),
      ("What changes for learners starting from 18 December 2026?", "They move to a new-style assessment plan with a required project. Your assessment organisation designs the other methods within rules set by Skills England."),
      ("Can my employer pay for preparation?", "Yes. We invoice employers and training providers directly.")],
-    related("/" + slug + "/"), service="Data Engineer Level 5 end-point assessment preparation"))
+    related("/" + slug + "/", ["/epa-grading-explained/", "/what-are-ksbs/"]), service="Data Engineer Level 5 end-point assessment preparation"))
 
 # ---------------- DST L3
 slug = "digital-support-technician-epa-preparation"
@@ -248,7 +263,7 @@ pages.append(page(slug,
     [("How long is the Digital Support Technician L3 EPA?", "On version 1.1 of the plan, the project presentation with questions is 45 minutes and the professional discussion is 60 minutes. The assessor can add up to 10%."),
      ("I started after 29 October 2026. What is different?", "You are on a new-style assessment plan with a required professional discussion. Your assessment organisation designs the assessment within rules set by Skills England."),
      ("Can you check my portfolio covers every KSB?", "Yes. A consultation reviews your portfolio and gateway date, and your prep guide lists the gaps to close.")],
-    related("/" + slug + "/"), service="Digital Support Technician Level 3 end-point assessment preparation"))
+    related("/" + slug + "/", ["/what-are-ksbs/", "/epa-grading-explained/"]), service="Digital Support Technician Level 3 end-point assessment preparation"))
 
 # ---------------- Guide
 slug = "what-is-end-point-assessment"
@@ -281,7 +296,7 @@ pages.append(page(slug,
      ("Who carries out my EPA?", "An independent end-point assessment organisation. Training providers may mark some parts on new-style plans."),
      ("What is gateway?", "The point where your employer and training provider confirm you are ready for your assessment and the evidence required is in place."),
      ("When should I start preparing?", "Ideally a few months before gateway, so there is time to plan, revise and practise both methods.")],
-    related("/" + slug + "/")))
+    related("/" + slug + "/", ["/what-are-ksbs/", "/epa-grading-explained/", "/data-analyst-epa-preparation/"])))
 
 # ---------------- Providers
 slug = "training-providers"
@@ -310,7 +325,142 @@ pages.append(page(slug,
     [("Is there a minimum cohort size?", "No. Pilots with a small group are welcome."),
      ("How is pricing agreed?", "You get a provider services brochure and a written quote based on learner numbers and the services you need, confirmed before anything is booked."),
      ("Can you second-mark provider-marked work?", "Yes, where your assessment organisation allows providers to mark, we offer independent second marking and moderation.")],
-    related("/" + slug + "/"), service="Apprenticeship assessment support for training providers"))
+    related("/" + slug + "/"), service="Apprenticeship assessment support for training providers", hero_ctas=PROVIDER_CTA))
+
+# ---------------- Guide: What are KSBs?
+STD_PICK = ('<p class="lead">Preparing for an assessment? See how we help on '
+            '<a href="/ai-and-automation-epa-preparation/">AI and Automation L4</a>, '
+            '<a href="/data-analyst-epa-preparation/">Data Analyst L4</a>, '
+            '<a href="/data-engineer-epa-preparation/">Data Engineer L5</a> and '
+            '<a href="/digital-support-technician-epa-preparation/">Digital Support Technician L3</a>.</p>')
+slug = "what-are-ksbs"
+pages.append(page(slug,
+    "What Are KSBs? Knowledge, Skills and Behaviours Explained for Apprentices | EPAReady.AI",
+    "What KSBs are, where to find them in your apprenticeship standard, how they are assessed at end-point assessment (EPA) and how to show clear evidence for each one.",
+    "What are KSBs?", "Guide · Apprenticeship assessment",
+    "Every apprenticeship standard is built on KSBs: the knowledge, skills and behaviours you need to do the job. Your end-point assessment (EPA), now also called apprenticeship assessment, checks that you can show them. Here is what they are and how to evidence them well.",
+    [
+        {"eyebrow": "The basics", "h2": "K, S and B in plain English",
+         "cards": [("Knowledge (K)", "What you need to know and understand, such as data protection law, how a database is structured or how a machine learning model is evaluated."),
+                   ("Skills (S)", "What you can do in practice, such as cleaning a data set, building a dashboard, automating a process or presenting findings."),
+                   ("Behaviours (B)", "How you work, such as taking ownership, keeping your skills up to date, working well with others and acting professionally.")]},
+        {"soft": True, "eyebrow": "Where to find them", "h2": "Your KSBs are listed in your apprenticeship standard",
+         "list": ["Search for your standard on the Skills England website. Each KSB has a code, such as K5, S12 or B3.",
+                  "Your assessment plan shows which KSBs each assessment method covers. Some are tested in your project, others in your professional discussion or another method.",
+                  "Grade descriptors in the plan explain what a pass looks like and, where there is one, what a distinction looks like.",
+                  "Check the version of your standard. Standards are moving to new-style plans, and the KSBs or methods can change between versions."]},
+        {"eyebrow": "Evidence", "h2": "How assessors look at your KSBs",
+         "list": ["Assessors map what you show and say to each KSB. If they cannot see it, they cannot credit it.",
+                  "Real work examples carry the most weight: what you did, why, how and what changed as a result.",
+                  "One strong example can cover several KSBs, but make the link clear.",
+                  "Behaviours are often the easiest to miss. Plan an example for each one, not only the technical KSBs.",
+                  "Many portfolios and projects include a mapping table that shows where each KSB is evidenced. Check what your plan asks for."]},
+        {"soft": True, "eyebrow": "Self-check", "h2": "Five questions to ask about every KSB",
+         "list": ["Can I name a real piece of work that shows it?", "Can I explain what I did and why, not only the result?",
+                  "Is it in my portfolio or project, with a clear reference?", "Could I talk about it for two minutes if asked?",
+                  "Do I know what the distinction descriptor asks for, if my standard has one?"],
+         "html": STD_PICK},
+    ],
+    [("What does KSB stand for?", "Knowledge, skills and behaviours. They are the building blocks of every apprenticeship standard in England."),
+     ("Do I need evidence for every KSB?", "Yes. Your assessment checks every KSB in your standard, split across the assessment methods. A gap in one KSB can stop you passing that method."),
+     ("Where can I find the KSBs for my apprenticeship?", "In your apprenticeship standard on the Skills England website. The assessment plan shows which method tests each one."),
+     ("Can someone check my KSB evidence before gateway?", "Yes. A consultation reviews your portfolio and project against your KSBs, and your tailored prep guide lists the gaps to close.")],
+    related("/" + slug + "/", ["/what-is-end-point-assessment/", "/epa-grading-explained/", "/data-analyst-epa-preparation/"]), hero_ctas=GUIDE_CTA))
+
+# ---------------- Guide: How to pass Data Analyst L4 EPA
+slug = "how-to-pass-data-analyst-level-4-epa"
+pages.append(page(slug,
+    "How to Pass Your Data Analyst Level 4 EPA: Project, Presentation & Professional Discussion | EPAReady.AI",
+    "A practical, assessor's-eye guide to the Data Analyst L4 end-point assessment: gateway, the 8-week project, the 40-minute presentation with questions, the 60-minute professional discussion and how grades work.",
+    "How to pass your Data Analyst Level 4 EPA", "Guide · Data Analyst Level 4",
+    "A practical guide to the Data Analyst L4 end-point assessment (EPA), based on the current assessment plan for standard ST0118. No one can guarantee a result, but knowing exactly what the assessor is looking for makes a real difference.",
+    [
+        {"eyebrow": "Before you start", "h2": "Gateway",
+         "list": ["Your employer confirms you are working at the level of the standard.",
+                  "You need English and maths at Level 2 before your assessment, if you do not already have them.",
+                  "You submit your portfolio, which underpins the professional discussion.",
+                  "Your EPA then typically runs over about 3 months."]},
+        {"soft": True, "eyebrow": "Assessment method 1", "h2": "The project, presentation and questions",
+         "list": ["You complete a work-based project after gateway and submit it within a maximum of 8 weeks: typically about 6 weeks of project work and 2 weeks writing up.",
+                  "The report has a 3,500-word limit (plus or minus 10%), not counting appendices, and must include an appendix mapping your work to the KSBs.",
+                  "It should cover the scope (with KPIs), a project plan, legislation and policies, your analysis, findings, recommendations and conclusions.",
+                  "The presentation with questions lasts 40 minutes: typically a 20-minute presentation and 20 minutes of questions.",
+                  "<b>Tip:</b> pick a project with a real business question and data you can explain end to end. Assessors want to hear your decisions, not only see your charts."]},
+        {"eyebrow": "Assessment method 2", "h2": "The professional discussion",
+         "list": ["It lasts 60 minutes and is underpinned by your portfolio. The assessor can add up to 10% so you can finish your last answer.",
+                  "The assessor asks at least 10 open questions, plus follow-ups where they need more detail.",
+                  "It covers the KSBs not fully tested in your project, so expect questions across data quality, legislation, tools, stakeholders and your own development.",
+                  "<b>Tip:</b> for each answer, give a real example: the situation, what you did, why, and the result. Keep your portfolio open and refer to it."]},
+        {"soft": True, "eyebrow": "Grades", "h2": "How your Data Analyst L4 grade is worked out",
+         "list": ["Each method is graded fail, pass or distinction. You must pass both to pass overall.",
+                  "Pass in both gives a pass. A pass in one and a distinction in the other gives a merit. Distinction in both gives a distinction.",
+                  "If you fail a method, you re-sit or re-take only that method, with your employer's agreement. On this standard the overall grade is not capped after a re-sit or re-take.",
+                  "Re-sits and re-takes are not offered just to improve a pass, so it pays to prepare for the distinction descriptors first time."],
+         "html": '<p class="lead">Read more in <a href="/epa-grading-explained/">EPA grading explained</a>, or see how we help on our <a href="/data-analyst-epa-preparation/">Data Analyst L4 EPA preparation</a> page.</p>'},
+        {"eyebrow": "Checklist", "h2": "Ten things to do before your EPA",
+         "list": ["Read your assessment plan and the grade descriptors for both methods.",
+                  "List every KSB and note where your evidence is.", "Choose a project with a clear business question and measurable outcome.",
+                  "Plan your 8 weeks with your manager so you have time and access to data.", "Keep your report within the word limit and map it to the KSBs.",
+                  "Rehearse your presentation to 20 minutes.", "Practise answering questions on your choices and limitations.",
+                  "Prepare a real example for every behaviour.", "Do a timed mock of the 60-minute professional discussion.",
+                  "Check your version of the standard and your assessment organisation's guidance."]},
+    ],
+    [("How long is the Data Analyst L4 EPA?", "The EPA period typically lasts about 3 months after gateway. The project must be submitted within 8 weeks, the presentation with questions lasts 40 minutes, and the professional discussion 60 minutes."),
+     ("What is the word count for the Data Analyst L4 project report?", "3,500 words, with a tolerance of plus or minus 10%. Appendices, references and diagrams are not counted."),
+     ("How do I get a distinction in the Data Analyst L4 EPA?", "You need a distinction in both assessment methods. Study the distinction descriptors in the assessment plan and make sure your project and answers clearly show them."),
+     ("Is my grade capped if I re-sit?", "Not on the current Data Analyst L4 plan. The overall grade is not capped after a re-sit or re-take. Other standards can differ, so always check your plan."),
+     ("Can I practise with a mock?", "Yes. We run live mocks of the presentation with questions and the professional discussion, timed to your plan, with feedback mapped to your KSBs.")],
+    related("/" + slug + "/", ["/data-analyst-epa-preparation/", "/what-are-ksbs/", "/epa-grading-explained/"]), hero_ctas=GUIDE_CTA))
+
+# ---------------- Guide: EPA grading explained
+slug = "epa-grading-explained"
+pages.append(page(slug,
+    "EPA Grading Explained: Pass, Merit and Distinction in Apprenticeship Assessment | EPAReady.AI",
+    "How end-point assessment (EPA) grades work: grades for each assessment method, how they combine into an overall grade, grade descriptors, and what happens with re-sits and re-takes.",
+    "EPA grading explained", "Guide · Apprenticeship assessment",
+    "How is your end-point assessment (EPA) graded, and what does it take to get a distinction? Every standard sets its own rules in its assessment plan, but most follow the same pattern. Here it is in plain English.",
+    [
+        {"eyebrow": "Step 1", "h2": "Each assessment method gets its own grade",
+         "list": ["Your assessment plan lists the grades each method can award, for example fail, pass or distinction.",
+                  "Some methods are pass or fail only. Others can also award a merit or distinction.",
+                  "Assessors grade against grade descriptors: statements in the plan describing what you must show for each grade."]},
+        {"soft": True, "eyebrow": "Step 2", "h2": "The method grades combine into your overall grade",
+         "lead": "The plan includes a table showing how method grades combine. For example, on Data Analyst L4:",
+         "html": ('<div class="lp-grid">'
+                  '<div class="lp-card"><h3>Pass + Pass</h3><p>Overall pass</p></div>'
+                  '<div class="lp-card"><h3>Pass + Distinction</h3><p>Overall merit (either way round)</p></div>'
+                  '<div class="lp-card"><h3>Distinction + Distinction</h3><p>Overall distinction</p></div>'
+                  '<div class="lp-card"><h3>Fail in any method</h3><p>Overall fail, until that method is re-sat or re-taken</p></div>'
+                  '</div><p class="lead">Other standards use different combinations, so always check the table in your own plan.</p>')},
+        {"eyebrow": "Distinction", "h2": "What a distinction usually asks for",
+         "list": ["You normally need to meet every pass descriptor first, then the distinction descriptors on top.",
+                  "Distinction descriptors tend to ask you to go further: explain why, weigh up options, show impact, or show you can improve how things are done.",
+                  "Prepare for them from the start. Many apprentices meet the pass criteria but leave distinction marks on the table because they never planned the evidence."]},
+        {"soft": True, "eyebrow": "If it does not go to plan", "h2": "Re-sits and re-takes",
+         "list": ["A re-sit does not need further learning. A re-take does, so it comes after more training.",
+                  "Usually you only repeat the method you failed, and your employer needs to agree.",
+                  "Some plans cap the grade after a re-sit or re-take, often at pass. Others, such as Data Analyst L4, do not. Check your plan.",
+                  "Re-sits are not usually offered just to improve a grade you have already passed."]},
+        {"eyebrow": "New-style plans", "h2": "Grading on the new apprenticeship assessments",
+         "list": ["As standards move to new-style apprenticeship assessment plans, your assessment organisation designs the assessment within rules set by Skills England.",
+                  "That means grading details can differ between assessment organisations for the same standard.",
+                  "Ask your training provider or assessment organisation for the grading guidance that applies to you."],
+         "html": STD_PICK},
+    ],
+    [("What grades can I get in my EPA?", "It depends on your standard. Many award fail, pass, merit or distinction overall, but some are pass or fail only. Your assessment plan lists them."),
+     ("How do I get a distinction in my EPA?", "Usually by achieving distinction in every graded method. Meet all the pass descriptors, then plan clear evidence for each distinction descriptor."),
+     ("Is my grade capped if I re-sit?", "It depends on the standard. Some cap the grade at pass after a re-sit or re-take, others do not. Your assessment plan says which applies."),
+     ("Who decides my EPA grade?", "An independent assessor from your assessment organisation, using the grade descriptors in the plan. On some new-style plans, your training provider may mark some parts.")],
+    related("/" + slug + "/", ["/what-are-ksbs/", "/how-to-pass-data-analyst-level-4-epa/", "/what-is-end-point-assessment/"]), hero_ctas=GUIDE_CTA))
+
+# ---------------- Sitemap
+import datetime
+today = datetime.date.today().isoformat()
+with open("sitemap.xml", "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for u in [SITE + "/"] + pages:
+        f.write(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n")
+    f.write("</urlset>\n")
 
 print("\n".join(pages))
 open("tools/pages.txt", "w").write("\n".join(pages))
