@@ -453,6 +453,40 @@ pages.append(page(slug,
      ("Who decides my EPA grade?", "An independent assessor from your assessment organisation, using the grade descriptors in the plan. On some new-style plans, your training provider may mark some parts.")],
     related("/" + slug + "/", ["/what-are-ksbs/", "/how-to-pass-data-analyst-level-4-epa/", "/what-is-end-point-assessment/"]), hero_ctas=GUIDE_CTA))
 
+
+# ---------------- Policies
+slug = "policies"
+POL = [
+ ("Terms and conditions", "How booking, payment, rescheduling and cancellation work for apprentices, employers and training providers. Consumers keep their 14-day right to cancel."),
+ ("Safeguarding and Prevent", "Our Designated Safeguarding Lead, safe online working, what to look out for, and how concerns reach the learner's training provider the same day."),
+ ("Complaints", "Three stages with clear timescales: an informal reply within 3 working days and a full written reply within 10."),
+ ("Conflict of interest and independence", "We never prepare an apprentice we have assessed or may assess, never use any assessment organisation's confidential material, and keep a register of interests."),
+ ("Equality, diversity and inclusion", "Equality Act 2010 commitments, reasonable adjustments for every learner, and accessibility for our website and portal."),
+ ("Data protection and information security", "What we hold, how long we keep it, how we keep it secure, and how we handle breaches. ICO registration ZC317534."),
+ ("Malpractice, academic integrity and AI use", "We help apprentices prepare but never do assessed work for them, and we set clear rules for using AI tools."),
+ ("Health and safety", "Online sessions, in-person visits and our own workplace."),
+ ("Business continuity", "What happens if something stops us working: learners are told within one working day and no one loses a paid-for session."),
+]
+pages.append(page(slug,
+    "Policies | Safeguarding, Complaints, Data Protection and Terms | EPAReady.AI",
+    "EPA Ready Ltd policies for training providers, employers and apprentices: terms, safeguarding and Prevent, complaints, conflict of interest, equality, data protection, malpractice and AI use, health and safety, and business continuity.",
+    "Our policies", "For training providers, employers and apprentices",
+    "EPA Ready Ltd (company 17612096, UKPRN 10103150, ICO registration ZC317534) works to nine written policies, reviewed every 12 months. Training providers can request the full policy pack for supplier due diligence, along with our data processing agreement.",
+    [
+        {"eyebrow": "Policy pack", "h2": "What our policies cover", "cards": POL},
+        {"eyebrow": "For training providers", "h2": "Supplier due diligence", "soft": True,
+         "list": ["Full policy pack (PDF), sent on request",
+                  "Data processing agreement for providers who share learner data with us",
+                  "Register of interests, including how we keep coaching and assessing apart",
+                  "Company, UKPRN and ICO registration details"],
+         "html": '<div class="ctas"><a class="btn lem" href="mailto:info@epaready.ai?subject=Policy%20pack%20request">Request the policy pack</a></div>'},
+    ],
+    [("Are you an end-point assessment organisation?", "No. EPA Ready Ltd is an independent preparation service and has no part in any assessment decision."),
+     ("Who is your Designated Safeguarding Lead?", "Riaz Ibrahim, Director. Contact info@epaready.ai. Anyone in immediate danger should call 999."),
+     ("How do I make a complaint?", "Email info@epaready.ai with what happened and what you would like us to do. We acknowledge within 3 working days and reply in full within 10.")],
+    related("/" + slug + "/", ["/training-providers/", "/what-is-end-point-assessment/"]),
+    hero_ctas='<a class="btn lem" href="mailto:info@epaready.ai?subject=Policy%20pack%20request">Request the policy pack</a><a class="btn out" href="/#contact?type=provider">Talk to us about provider support</a>'))
+
 # ---------------- Sitemap
 import datetime
 today = datetime.date.today().isoformat()
